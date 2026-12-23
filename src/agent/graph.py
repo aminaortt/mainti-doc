@@ -29,9 +29,9 @@ class AgentState(TypedDict):
     messages: Annotated[List[BaseMessage], add_messages]
 
 # --- Nœud de l'agent (LLM avec outils) ---
-def call_model(state: AgentState):
+async def call_model(state: AgentState):
     llm = get_llm().bind_tools(tools)
-    response = llm.invoke(state["messages"])
+    response = await llm.ainvoke(state["messages"])
     return {"messages": [response]}
 
 # --- Construction du graphe ---
