@@ -1,0 +1,19 @@
+# Frontend Telegram
+python-telegram-bot>=21.0
+
+# Orchestration agentique
+langgraph>=0.2.0
+langchain>=0.3.0
+
+# Intégration Ollama
+langchain-ollama>=0.2.0
+
+# RAG : chargement PDF, découpage, Qdrant
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+langchain-qdrant>=0.2.0
+qdrant-client>=1.9.0
+pypdf>=4.0.0
+
+# Utilitaires
+python-dotenv>=1.0.0

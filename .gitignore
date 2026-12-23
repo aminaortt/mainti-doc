@@ -1,0 +1,15 @@
+venv/
+env/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+data/*.pdf
+data/*.png
+data/*.jpg
+data/*.jpeg
+.vscode/
+*.log
+chroma_db/
