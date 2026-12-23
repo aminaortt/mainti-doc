@@ -12,6 +12,10 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     level=logging.INFO
 )
+# httpx affiche l'URL complète des requêtes, qui contient le token Telegram
+logging.getLogger("httpx").setLevel(logging.WARNING)
+
+TELEGRAM_MAX_LENGTH = 4096
 
 async def error_handler(update, context):
     import traceback
@@ -33,9 +37,10 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     try:
         inputs = {"messages": [HumanMessage(content=user_message)]}
-        result = mainti_graph.invoke(inputs)
-        agent_response = result["messages"][-1].content
-        await context.bot.send_message(chat_id=chat_id, text=agent_response)
+        result = await mainti_graph.ainvoke(inputs)
+        agent_response = result["messages"][-1].content or "Je n'ai pas trouvé de réponse."
+        for i in range(0, len(agent_response), TELEGRAM_MAX_LENGTH):
+            await context.bot.send_message(chat_id=chat_id, text=agent_response[i:i + TELEGRAM_MAX_LENGTH])
     except Exception as e:
         logging.error(f"Erreur lors du traitement du message : {e}")
         await context.bot.send_message(
